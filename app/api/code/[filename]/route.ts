@@ -9,21 +9,26 @@ export async function GET(
   try {
     const { filename } = await params;
     
-    // Go up from dart-course-website to dart directory
-    const filePath = path.join(process.cwd(), '..', filename);
+    // Read from public folder
+    const filePath = path.join(process.cwd(), 'public', filename);
     const code = await fs.readFile(filePath, 'utf8');
     
     return new NextResponse(code, {
       headers: {
-        'Content-Type': 'text/plain',
+        'Content-Type': 'text/plain; charset=utf-8',
       },
     });
   } catch (error) {
-    return new NextResponse('// Code file not found', {
+    console.error('Error reading file:', error);
+    return new NextResponse('// Code file not found. Please ensure Dart files are in the public folder.', {
       status: 404,
       headers: {
-        'Content-Type': 'text/plain',
+        'Content-Type': 'text/plain; charset=utf-8',
       },
     });
   }
 }
+
+// Enable static generation for common files
+export const dynamic = 'force-static';
+export const revalidate = 3600; // Revalidate every hour
