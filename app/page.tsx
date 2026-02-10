@@ -451,10 +451,20 @@ void main() async {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400">
-            © 2026 Dart Learning Course • {stats.totalLessons} Interactive Lessons
-          </p>
+        <div className="container mx-auto px-4">
+          <div className="flex justify-center gap-8 mb-4">
+            <Link href="/stats" className="text-gray-400 hover:text-white transition">
+              📊 Statistics
+            </Link>
+            <Link href="/lessons" className="text-gray-400 hover:text-white transition">
+              📚 All Lessons
+            </Link>
+          </div>
+          <div className="text-center">
+            <p className="text-gray-400">
+              © 2026 Dart Learning Course • {stats.totalLessons} Interactive Lessons
+            </p>
+          </div>
         </div>
       </footer>
     </div>

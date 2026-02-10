@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { lessons } from '@/lib/courseData';
 import { useEffect, useState } from 'react';
-
+import EvaluationForm from '@/components/EvaluationForm';
 export default function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const [lessonId, setLessonId] = useState<number | null>(null);
   const [code, setCode] = useState<string>('Loading...');
@@ -174,6 +174,9 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
           </p>
         </div>
       </footer>
+
+      {/* Evaluation Form */}
+      <EvaluationForm lessonId={lesson.id} lessonTitle={lesson.title} />
     </div>
   );
 }
